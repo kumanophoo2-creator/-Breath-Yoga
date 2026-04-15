@@ -1,0 +1,21 @@
+$font-base: "Noto Sans JP", sans-serif;
+$f-head: "Noto Serif JP", serif;
+
+/* 意味ベースの色トークン */
+$color-primary: #557612; // メインカラー
+$color-accent:  #D37473; // アクセント
+$color-text:    #6D5431; // 文字
+$color-bg:      #F4F0EC; // 背景
+$color-white:   #FFFFFF; // 白
+
+$weight-bold: 700;
+$weight-semi: 600;
+$weight-medium: 500;
+$weight-regular: 400;
+
+//ブレイクポイントの数値
+$pc-lg: 1800px;
+$pc: 1600px;
+$pc-sm: 1440px;
+$tab: 768px;
+$sp: 767px;

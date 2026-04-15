@@ -1,0 +1,75 @@
+@use "variable" as *;
+@use "mixin" as *;
+
+.fv {
+  position: relative;
+  height: calc(100vh - 15rem);
+  margin-top: 15rem;
+  background: url(../img/fv_image.jpg) no-repeat center/cover;
+  @include pc-lg {
+    height: calc(100vh - 9rem);
+    margin-top: 9rem;
+  }
+  &__inner {
+    font-family: $f-head;
+    padding-top: calc((183 / 921) * 100vh);
+    padding-left: calc((208 / 1920) * 100vw);
+    @include pc {
+      padding-top: calc((183 / 821) * 100vh);
+    }
+  }
+  &__catch {
+    font-size: 8rem;
+    line-height: 1.5;
+    font-weight: $weight-medium;
+    letter-spacing: 0.05em;
+    @include pc-lg {
+      font-size: 5rem;
+    }
+  }
+  &__lg {
+    font-size: 10rem;
+    @include pc-lg {
+      font-size: 7rem;
+    }
+  }
+  &__subcopy {
+    font-size: 4rem;
+    font-weight: $weight-medium;
+    margin-top: 6rem;
+    color: #8A8176;
+    letter-spacing: 0.18em;
+    @include pc-lg {
+      font-size: 2.6rem;
+      margin-top: 3rem;
+    }
+  }
+
+  &__cta {
+    position: absolute;
+    bottom: 10%;
+    right: 0;
+  }
+  &__cta-link {
+    display: block;
+  }
+  &__cta-img {
+    width: 540px;
+    height: auto;
+    border-radius: 1.5rem 0 0 1.5rem;
+    @include pc-lg {
+      width: 500px;
+    }
+  }
+}
+
+.is-loaded .fv__cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fv__cta.is-hide {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}

@@ -1,0 +1,16 @@
+@use "variable" as *;
+@use "mixin" as *;
+
+html {
+  font-size: 62.5%;
+}
+body {
+  font-family: $font-base;
+  color: $color-text;
+  background-color: $color-bg;
+  letter-spacing: 0.03em;
+}
+
+a:not(.is-btn) {
+  @include hover-effect(false);
+}

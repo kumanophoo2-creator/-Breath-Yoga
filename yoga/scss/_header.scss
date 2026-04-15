@@ -1,0 +1,238 @@
+@use "variable" as *;
+@use "mixin" as *;
+
+.header {
+  height: 15rem;
+  @include pc-lg {
+    height: 9rem;
+  }
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  &__inner {
+    width: calc((1720 / 1920) * 100vw);
+    max-width: 1720px;
+    height: 100%;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__logo {
+    height: 45px;
+    width: auto;
+    @include pc-lg {
+      height: 30px;
+    }
+  }
+
+  &__nav {
+    @include pc-sm {
+      position: fixed;
+      top: 9rem;
+      right: 0;
+      left: 50%;
+      width: auto;   //left/rightで幅が決まるのでautoに
+      z-index: 50;
+      padding-inline: 1.5rem;
+      height: calc(100vh - 9rem);
+      overflow-y: auto;   //中身が長い時にスクロール
+      background-color: $color-white;
+      // 最初は画面の外（右側）に隠しておく
+      transform: translateX(100%);
+      transition: transform 0.3s ease; // ← ぬるっと感
+
+      display: flex;
+      justify-content: center; // 縦方向中央
+      align-items: center;     // 横方向中央
+
+    }
+  }
+
+// JSで .is-open がついたらスライドイン
+  &__nav.is-open {
+    @include pc-sm {
+      transform: translateX(0);
+    }
+  }
+
+    //ハンバーガーボタンはPCでは非表示
+  &__tgl {
+    display: none;
+    @include pc-sm {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+  }
+  //線をまとめて置く箱
+  &__tgl-lines {
+    @include pc-sm {
+      position: relative;
+      width: 20px;
+      height: 7px;
+    }
+  }
+  //線本体
+  &__tgl-line {
+    @include pc-sm {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: $color-text;
+      border-radius: 9999px;
+      transform-origin: center; // 回転の基準点を中央に
+      transition: transform 0.3s ease; // 回転のアニメーション
+    }
+  }
+
+    // 閉じているときの位置（ハンバーガー）
+  &__tgl-line:nth-child(1) {
+    @include pc-sm {
+      top: 0px;          // 上の線
+    }
+  }
+  &__tgl-line:nth-child(2) {
+    @include pc-sm {
+      top: 6.5px;       // 下の線（高さに合わせて調整）
+    }
+  }
+  &__tgl-label {
+    @include pc-sm {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.4rem;
+      font-size: 1rem;
+      color: $color-text;
+      line-height: 1.4;
+      font-weight: $weight-semi;
+    }
+  }
+  &__tgl-label::before {
+    @include pc-sm {
+      content: "MENU";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.22, 1, .36, 1);
+    }
+  }
+  &__tgl-label::after {
+    @include pc-sm {
+      content: "CLOSE";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.22, 1, .36, 1);
+    }
+  }
+
+  //オープン時:2本の線を中央に集めてから回転
+  &__tgl.is-open .header__tgl-line:nth-child(1) {
+    @include pc-sm {
+      top: 6.5px; //真ん中付近
+      transform: rotate(25deg);
+    }
+  }
+  &__tgl.is-open .header__tgl-line:nth-child(2) {
+    @include pc-sm {
+      top: 6.5px; //真ん中付近
+      transform: rotate(-25deg);
+    }
+  }
+//オープン時:ラベルを"MENU"から"CLOSE"に変更
+  &__tgl.is-open .header__tgl-label::before {
+    @include pc-sm {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  &__tgl.is-open .header__tgl-label::after {
+    @include pc-sm {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: calc((50 / 1255) * 100vw);
+    font-size: 2rem;
+    @include pc-lg {
+      font-size: 1.5rem;
+    }
+    @include pc-sm {
+      flex-direction: column;
+      gap: 4rem;
+    }
+  }
+  &__nav-link {
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4px; // 文字との距離
+      width: 100%;
+      height: 2px;
+      background-color: $color-text;
+      transform: translateX(-50%) scaleX(0); // 中央基準で縮小
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover::after {
+      transform: translateX(-50%) scaleX(1); // 中央から広がる
+    }
+  }
+  &__item:last-child {
+    width: 170px;
+    height: 60px;
+  }
+  &__cta {
+    background-color: #C7A06E;
+    border-radius: 1.5rem;
+    color: $color-white;
+    border: 1px solid #C7A06E;
+    @include hover-effect(true, #C7A06E, $color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 100%;
+    height: 100%;
+  }
+  &__cta-sub {
+    font-size: 1.2rem;
+  }
+  &__cta-main {
+    display: block;
+    letter-spacing: 0.08em;
+  }
+  &__icon {
+    width: 20px;
+    vertical-align: middle;
+  }
+}
